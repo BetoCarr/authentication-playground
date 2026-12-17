@@ -25,3 +25,6 @@ coverage/
 
 # TypeScript
 *.tsbuildinfo
+
+# OpenCode temporary work documents
+.opencode/work/
