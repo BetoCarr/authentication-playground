@@ -11,5 +11,8 @@
       "onFail": "download"
     }
   },
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel --recursive run dev"
+  }
 }
