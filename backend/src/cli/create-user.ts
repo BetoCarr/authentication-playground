@@ -1,9 +1,9 @@
 import { openDatabase } from '../db/database.js'
+import { createUser } from '../users/create-user.js'
 import {
-  createUser,
   EmailAlreadyExistsError,
   InvalidUserInputError,
-} from '../users/create-user.js'
+} from '../users/errors.js'
 
 class CliError extends Error {
   constructor(message: string) {

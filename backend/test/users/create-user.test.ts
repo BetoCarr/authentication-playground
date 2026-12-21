@@ -6,10 +6,8 @@ import test, { type TestContext } from 'node:test'
 import argon2 from 'argon2'
 import type Database from 'better-sqlite3'
 import { openDatabase } from '../../src/db/database.js'
-import {
-  createUser,
-  EmailAlreadyExistsError,
-} from '../../src/users/create-user.js'
+import { createUser } from '../../src/users/create-user.js'
+import { EmailAlreadyExistsError } from '../../src/users/errors.js'
 
 interface StoredUser {
   id: string

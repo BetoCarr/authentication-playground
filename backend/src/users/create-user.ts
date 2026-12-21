@@ -1,46 +1,16 @@
 import argon2 from 'argon2'
 import { randomUUID } from 'node:crypto'
 import type Database from 'better-sqlite3'
-
-export type UserRole = 'USER' | 'ADMIN'
+import { normalizeEmail } from './email.js'
+import {
+  EmailAlreadyExistsError,
+  InvalidUserInputError,
+} from './errors.js'
+import type { PublicUser, UserRole } from './user.js'
 
 export interface CreateUserInput {
   email: string
   password: string
-}
-
-export interface PublicUser {
-  id: string
-  email: string
-  role: UserRole
-  createdAt: string
-  updatedAt: string
-}
-
-export class InvalidUserInputError extends Error {
-  constructor(message: string) {
-    super(message)
-    this.name = 'InvalidUserInputError'
-  }
-}
-
-export class EmailAlreadyExistsError extends Error {
-  constructor() {
-    super('Ya existe un usuario con ese correo electrónico.')
-    this.name = 'EmailAlreadyExistsError'
-  }
-}
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+$/
-
-function normalizeEmail(email: string): string {
-  const normalizedEmail = email.trim().toLowerCase()
-
-  if (!EMAIL_PATTERN.test(normalizedEmail)) {
-    throw new InvalidUserInputError('El correo electrónico no es válido.')
-  }
-
-  return normalizedEmail
 }
 
 function isUniqueEmailConstraint(error: unknown): boolean {
