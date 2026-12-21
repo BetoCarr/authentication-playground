@@ -10,6 +10,13 @@ build/
 .env.*
 !.env.example
 
+# Local databases
+backend/data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+
 # Logs
 *.log
 
