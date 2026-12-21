@@ -6,12 +6,17 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "test": "tsx --test test/**/*.test.ts",
+    "user:create": "tsx src/cli/create-user.ts"
   },
   "dependencies": {
+    "argon2": "^0.45.3",
+    "better-sqlite3": "^13.2.0",
     "fastify": "^5.12.9"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3"

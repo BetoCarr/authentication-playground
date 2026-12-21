@@ -10,6 +10,13 @@ build/
 .env.*
 !.env.example
 
+# Local databases
+backend/data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+
 # Logs
 *.log
 
@@ -28,3 +35,6 @@ coverage/
 
 # OpenCode temporary work documents
 .opencode/work/
+
+# Local SQLite databases
+backend/data/
