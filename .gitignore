@@ -35,3 +35,6 @@ coverage/
 
 # OpenCode temporary work documents
 .opencode/work/
+
+# Local SQLite databases
+backend/data/
