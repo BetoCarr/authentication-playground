@@ -11,3 +11,10 @@ export class EmailAlreadyExistsError extends Error {
     this.name = 'EmailAlreadyExistsError'
   }
 }
+
+export class UserNotFoundError extends Error {
+  constructor() {
+    super('No existe ningún usuario con ese identificador o correo electrónico.')
+    this.name = 'UserNotFoundError'
+  }
+}
