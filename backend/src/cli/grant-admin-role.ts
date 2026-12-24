@@ -87,6 +87,7 @@ async function main(): Promise<void> {
 
     if (user.role === 'ADMIN') {
       console.log('El usuario ya tiene el rol ADMIN; no se modificarán sus datos.')
+      return
     }
 
     const confirmed = await readConfirmation(
