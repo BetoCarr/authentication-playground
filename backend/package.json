@@ -9,7 +9,8 @@
     "start": "node dist/server.js",
     "test": "tsx --test test/**/*.test.ts",
     "user:create": "tsx src/cli/create-user.ts",
-    "user:get": "tsx src/cli/get-user.ts"
+    "user:get": "tsx src/cli/get-user.ts",
+    "user:grant-admin": "tsx src/cli/grant-admin-role.ts"
   },
   "dependencies": {
     "argon2": "^0.45.3",
